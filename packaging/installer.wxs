@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aurora Downloader — WiX v5 安装包定义（Files 元素编译期收集应用目录） -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package
+      Name="Aurora Downloader"
+      Manufacturer="Koushigehiro"
+      Version="1.0.0"
+      UpgradeCode="7B5E4C2A-9F1D-4A83-B6E7-2C8D90F1A3B5"
+      Language="2052"
+      Codepage="65001"
+      Scope="perMachine">
+
+    <SummaryInformation
+        Manufacturer="Koushigehiro"
+        Description="Aurora Downloader 安装程序" />
+
+    <MajorUpgrade DowngradeErrorMessage="已安装更高版本的 Aurora Downloader，安装程序将退出。" />
+    <MediaTemplate EmbedCab="yes" />
+
+    <!-- 控制面板/快捷方式图标 -->
+    <Icon Id="App.ico" SourceFile="$(IconSource)" />
+    <Property Id="ARPPRODUCTICON" Value="App.ico" />
+
+    <!-- 安装目录：Program Files\Aurora Downloader -->
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="Aurora Downloader" />
+    </StandardDirectory>
+
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="AppStartMenuFolder" Name="Aurora Downloader" />
+    </StandardDirectory>
+    <StandardDirectory Id="DesktopFolder" />
+
+    <Feature Id="MainFeature" Title="Aurora Downloader" Level="1">
+      <!-- 运行时文件（_internal 目录）；主程序 exe 单独成组件，作为快捷方式 advertisement 目标 -->
+      <Files Include="$(AppSource)\_internal\**" Directory="INSTALLFOLDER" Subdirectory="_internal" />
+      <ComponentRef Id="MainExe" />
+    </Feature>
+
+    <!-- 主程序可执行文件 + 两个广告式快捷方式（公告目标自动取组件键路径文件） -->
+    <Component Id="MainExe" Directory="INSTALLFOLDER"
+               Guid="F1E2D3C4-B5A6-4978-8C9D-0E1F2A3B4C5D">
+      <File Id="MainExeFile" Source="$(AppSource)\Aurora Downloader.exe" KeyPath="yes" />
+      <Shortcut Id="StartMenuLink" Directory="AppStartMenuFolder"
+                Name="Aurora Downloader"
+                Description="Aurora 多站点媒体下载器"
+                Advertise="yes"
+                Icon="App.ico" />
+      <Shortcut Id="DesktopLink" Directory="DesktopFolder"
+                Name="Aurora Downloader"
+                Description="Aurora 多站点媒体下载器"
+                Advertise="yes"
+                Icon="App.ico" />
+      <RemoveFolder Id="CleanStartMenuFolder" Directory="AppStartMenuFolder" On="uninstall" />
+    </Component>
+  </Package>
+</Wix>
